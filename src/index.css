@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Design tokens: change colors and fonts here and the whole site updates. */
+@theme {
+  --color-bg: #0b0f17;
+  --color-surface: #111827;
+  --color-line: #1f2937;
+  --color-text: #e5e7eb;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+
+/* One page-load animation for the hero only. */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: rise 0.7s ease-out both; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-rise { animation: none; }
+}
